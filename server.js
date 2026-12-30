@@ -1,6 +1,8 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
 const express = require('express')
+const bookRoute = require('./routes/bookRoutes')
 const app = express()
+app.use('/books',bookRoute)
 app.get('/',(req,res)=>{
     return res.send('Welcome to the Book Server')
 })
