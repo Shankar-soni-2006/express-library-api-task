@@ -1,11 +1,13 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
 const express = require('express')
+const path = require('path')
 const bookRoute = require('./routes/bookRoutes')
 const logger = require('./middleware/logger')
 const app = express()
 
 app.use(logger)
 app.use(express.json())
+app.use(express.static(path.join(__dirname, 'public')))
 app.use('/books',bookRoute)
 app.get('/',(req,res)=>{
     return res.send('Welcome to the Book Server')
